@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>Portal Rasmi — Koperasi Pegawai Tadbir Negeri Johor (JCS) Berhad</title>
+  <style>
+    body {
+      margin: 0; font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f7fb; color: #0f294a;
+      display: flex; align-items: center; justify-content: center; min-height: 100vh;
+    }
+    .box {
+      background: #fff; border: 1px solid #cbd5e1; border-top: 5px solid #c59b27;
+      border-radius: 12px; padding: 28px; max-width: 440px; width: 92%; text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.08);
+    }
+    a.btn {
+      display: inline-block; margin-top: 14px; padding: 10px 18px;
+      background: #1d4ed8; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>KOPERASI PEGAWAI TADBIR NEGERI JOHOR (JCS) BERHAD</h2>
+    <p>Sedang menyambungkan ke Portal Keahlian &amp; Penambahan Syer...</p>
+    <a id="directLink" class="btn" rel="noopener noreferrer" href="#">Buka Portal Sekarang</a>
+  </div>
+
+  <script>
+    // Gantikan URL di bawah dengan URL Web App Google Apps Script anda selepas Deploy
+    const WEB_APP_BASE_URL = "GANTIKAN_DENGAN_URL_WEB_APP_ANDA";
+
+    const params = new URLSearchParams(window.location.search);
+    const cleanParams = new URLSearchParams();
+    const allowedTabs = ["keahlian", "syer", "urusetia", "dashboard"];
+
+    const rawTab = (params.get("tab") || "").toLowerCase();
+    if (allowedTabs.includes(rawTab)) {
+      cleanParams.set("tab", rawTab);
+    }
+
+    const rawWitness = (params.get("witness") || "").replace(/[^a-zA-Z0-9\-]/g, "");
+    if (rawWitness.length >= 20 && rawWitness.length <= 64) {
+      cleanParams.set("witness", rawWitness);
+    }
+
+    const qs = cleanParams.toString();
+    const targetUrl = qs ? `${WEB_APP_BASE_URL}?${qs}` : WEB_APP_BASE_URL;
+
+    document.getElementById("directLink").href = targetUrl;
+    if (WEB_APP_BASE_URL.startsWith("https://script.google.com/")) {
+      window.location.replace(targetUrl);
+    }
+  </script>
+</body>
+</html>
